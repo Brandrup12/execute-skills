@@ -1,0 +1,17 @@
+{
+  "name": "execute-skills",
+  "description": "Skills for independent review. Use execute to build a plan task by task, execute-high-stakes for design challenges and dual sign-off, and review-loop to review an existing diff. model-check reports newer models each week. Includes model resolution and dispatch runners.",
+  "version": "3.4.1",
+  "author": {
+    "name": "Brandrup12"
+  },
+  "repository": "https://github.com/Brandrup12/execute-skills",
+  "keywords": [
+    "codex",
+    "execute",
+    "review",
+    "multi-model",
+    "claude-code"
+  ],
+  "license": "MIT"
+}

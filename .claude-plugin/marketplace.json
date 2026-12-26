@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "execute-skills",
+  "description": "Claude Code skills for building and reviewing code with independent reviewers.",
+  "owner": {
+    "name": "Brandrup12"
+  },
+  "plugins": [
+    {
+      "name": "execute-skills",
+      "source": "./plugins/execute-skills",
+      "description": "Skills for independent review. Use execute to build a plan task by task, execute-high-stakes for design challenges and dual sign-off, and review-loop to review an existing diff. model-check reports newer models each week. Includes model resolution and dispatch runners.",
+      "category": "development",
+      "version": "3.4.1"
+    }
+  ]
+}
