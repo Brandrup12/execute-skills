@@ -1,4 +1,4 @@
-# execute-skills
+# execute-skills-public
 
 Choose a Claude Code skill by job. See [shared/lineup.md](shared/lineup.md) for today's builders and reviewers. Each skill has its own `SKILL.md`.
 
@@ -59,11 +59,11 @@ Multi-task runs keep `decisions.md` in the run folder: the orchestrator's log of
 Run these commands in Claude Code.
 
 ```
-/plugin marketplace add Brandrup12/execute-skills
-/plugin install execute-skills@execute-skills
+/plugin marketplace add Brandrup12/execute-skills-public
+/plugin install execute-skills-public@execute-skills-public
 ```
 
-Repos that declare the marketplace and plugin in `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`) prompt for the install automatically. Update with `/plugin marketplace update execute-skills`.
+Repos that declare the marketplace and plugin in `.claude/settings.json` (`extraKnownMarketplaces` + `enabledPlugins`) prompt for the install automatically. Update with `/plugin marketplace update execute-skills-public`.
 
 ## Prerequisites
 

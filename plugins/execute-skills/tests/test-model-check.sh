@@ -165,8 +165,9 @@ check "job runs Mondays at 8:30" "1 8 30" "$(python3 -c 'import plistlib,sys; c=
 has "job is loaded" "bootstrap" "$(cat "$T/launchctl")"
 check "job file command starts the launcher" "/bin/zsh -lc $T/state/launch.py" "$(python3 -c 'import plistlib,sys; a=plistlib.load(open(sys.argv[1],"rb"))["ProgramArguments"]; print(a[0],a[1],a[3])' "$P")"
 mkdir -p "$T/home/.claude/plugins" "$T/inst/scripts"; echo 'import sys; print("ran", sys.argv[1])' > "$T/inst/scripts/model-check.py"
-echo "{\"plugins\":{\"execute-skills@execute-skills\":[{\"scope\":\"project\",\"installPath\":\"/nope\"},{\"scope\":\"user\",\"installPath\":\"$T/inst\"}]}}" > "$T/home/.claude/plugins/installed_plugins.json"
-check "launcher runs the installed version" "ran check" "$(python3 "$T/state/launch.py")"
+echo "{\"plugins\":{\"execute-skills-public@another-marketplace\":[{\"scope\":\"project\",\"installPath\":\"/nope\"},{\"scope\":\"user\",\"installPath\":\"$T/inst\"}]}}" > "$T/home/.claude/plugins/installed_plugins.json"
+echo stale > "$T/state/launch.py"; python3 "$S" show --brief >/dev/null
+check "a stale launcher is refreshed and runs the installed version" "ran check" "$(python3 "$T/state/launch.py")"
 rm "$T/inst/scripts/model-check.py"; : > "$T/notes"; has "launcher says why it could not run" "has no model check" "$(python3 "$T/state/launch.py" 2>&1)"
 has "launcher failure is notified" "did not run" "$(notes)"
 python3 "$S" uninstall >/dev/null; check "uninstall removes the job file" no "$([ -e "$P" ] && echo yes || echo no)"

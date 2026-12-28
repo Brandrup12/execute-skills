@@ -280,6 +280,9 @@ def check():
 
 
 def show(brief):
+    launch = DIR / "launch.py"
+    if launch.is_file() and launch.read_text() != LAUNCHER:
+        launch.write_text(LAUNCHER)  # a job installed before a plugin rename looks up the old name
     state = load()
     if not state:
         if not brief:
@@ -324,10 +327,10 @@ LAUNCHER = '''# Written by model-check.py install. Runs the check from the plugi
 import json, os, subprocess, sys
 from pathlib import Path
 data = json.loads((Path.home() / ".claude/plugins/installed_plugins.json").read_text())["plugins"]
-found = sorted(data.get("execute-skills@execute-skills", []), key=lambda x: x.get("scope") != "user")
+found = sorted((e for k, v in data.items() if k.startswith("execute-skills-public@") for e in v), key=lambda x: x.get("scope") != "user")
 scripts = [s for s in (Path(x["installPath"]) / "scripts/model-check.py" for x in found) if s.is_file()]
 if not scripts:
-    text = "The weekly model check did not run: the installed execute-skills has no model check."
+    text = "The weekly model check did not run: the installed execute-skills-public has no model check."
     subprocess.run(["osascript", "-e", f'display notification "{text}" with title "Execute skills: model check"'])
     sys.exit(text)
 os.execv(sys.executable, [sys.executable, str(scripts[0]), "check"])

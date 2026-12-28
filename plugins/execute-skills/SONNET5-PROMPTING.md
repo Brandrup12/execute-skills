@@ -75,7 +75,7 @@ Effort (`output_config: {effort: ...}`) controls total token spend — thinking,
 
 ## Haiku 5.5 — when and how
 
-- **Use for** small bounded tasks whose spec plus files fit comfortably under 100K input tokens (renames, boilerplate, config, docs, test scaffolding), and high-volume classification, extraction and routing. Anthropic also positions it for subagent tasks; in Claude Code use the lean `execute-skills:haiku-builder` agent, since a default subagent can start with a large context (tools, `CLAUDE.md`, skills). Keep it off long agentic loops: past 100K input the price steps 5× (inference: agentic turns re-send the whole context, so a long loop crosses it).
+- **Use for** small bounded tasks whose spec plus files fit comfortably under 100K input tokens (renames, boilerplate, config, docs, test scaffolding), and high-volume classification, extraction and routing. Anthropic also positions it for subagent tasks; in Claude Code use the lean `execute-skills-public:haiku-builder` agent, since a default subagent can start with a large context (tools, `CLAUDE.md`, skills). Keep it off long agentic loops: past 100K input the price steps 5× (inference: agentic turns re-send the whole context, so a long loop crosses it).
 - **Effort:** keep the `medium` default for agentic work; `low` for pure classification/extraction; `high` when strict instruction following matters most. Raising `low`→`medium` roughly halved early stopping on long coding-agent prompts (and more than doubled output tokens per attempt), per Anthropic.
 - **Search:** give today's date (`The current date is {{current_date}}.`). At low effort or with long system prompts add a nudge that training data ends well before today and to search. Anti-pattern: a blanket "search for any present-day factual question, regardless of how confident you are" made it search on half of prompts that needed none.
 - **Thinking off + structured-output JSON** can make it skip a needed tool call. Use adaptive thinking, drop `output_config.format`, or force the call with `tool_choice`. If thinking must stay off: *"The JSON output format applies to your final answer only. When you need a tool, call it first..."*
@@ -152,7 +152,7 @@ Single-pass alternative — set a concrete bar, not "important": *"report any bu
 3. **Tool-dependent tasks**: keep thinking on; if a tool is under-used, describe in the prompt *why and how* it should be called.
 4. **Review harnesses**: coverage-first prompt, filter downstream.
 5. **Frontend briefs**: concrete visual spec or propose-then-pick — never rely on run-to-run variety.
-6. **Haiku dispatches**: check the size gate first — spec plus files plus the baseline B must stay under ~80K, a routing gate that leaves headroom for context growth; the 5× billing applies only above 100K. A default Claude Code subagent can use most of that ~80K before it starts, so dispatch the plugin's `execute-skills:haiku-builder` (lean tools, `omitClaudeMd`) and measure B with its calibration preflight.
+6. **Haiku dispatches**: check the size gate first — spec plus files plus the baseline B must stay under ~80K, a routing gate that leaves headroom for context growth; the 5× billing applies only above 100K. A default Claude Code subagent can use most of that ~80K before it starts, so dispatch the plugin's `execute-skills-public:haiku-builder` (lean tools, `omitClaudeMd`) and measure B with its calibration preflight.
 
 ## Anti-patterns
 

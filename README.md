@@ -70,17 +70,17 @@ The skills use your own accounts. They send your code to the providers you choos
 In Claude Code, run these commands one at a time.
 
 ```
-/plugin marketplace add Brandrup12/execute-skills
-/plugin install execute-skills@execute-skills
+/plugin marketplace add Brandrup12/execute-skills-public
+/plugin install execute-skills-public@execute-skills-public
 ```
 
-Open a project in Claude Code and try a small task, such as `/execute-skills:execute Add a test for an empty search result`. Choose a builder and reviewer when prompted. The skill can edit files and run commands.
+Open a project in Claude Code and try a small task, such as `/execute-skills-public:execute Add a test for an empty search result`. Choose a builder and reviewer when prompted. The skill can edit files and run commands.
 
-To update, run `/plugin marketplace update execute-skills`, then open `/plugin` and update execute-skills under Installed. See the [plugin guide](plugins/execute-skills/README.md) for the other skills, settings and limits.
+To update, run `/plugin marketplace update execute-skills-public`, then open `/plugin` and update execute-skills-public under Installed. See the [plugin guide](plugins/execute-skills/README.md) for the other skills, settings and limits.
 
 ## Make your own version
 
-Click **Fork** on GitHub to create a copy under your account. To install your version, replace Brandrup12 in the marketplace command with your GitHub username, then run the same install command. If you already installed the original, remove it first with `/plugin marketplace remove execute-skills`. Changes to forks and copies never change this repository.
+Click **Fork** on GitHub to create a copy under your account. To install your version, replace Brandrup12 in the marketplace command with your GitHub username, then run the same install command. If you already installed the original, remove it first with `/plugin marketplace remove execute-skills-public`. Changes to forks and copies never change this repository.
 
 ## License
 

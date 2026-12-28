@@ -162,9 +162,10 @@ tl = re.search(r"^tools: (.*)$", hb, re.M)
 check(tl is not None and "mcp__" not in tl.group(1), "haiku-builder: tools line has no MCP tools")
 
 market = json.load(open(repo / ".claude-plugin/marketplace.json"))
-name = "execute-skills"
-plugin = json.load(open(repo / "plugins" / name / ".claude-plugin/plugin.json"))
+name = "execute-skills-public"
+plugin = json.load(open(repo / "plugins/execute-skills" / ".claude-plugin/plugin.json"))
 entry = next(p for p in market["plugins"] if p["name"] == name)
+check(plugin["name"] == name, f"{name}: plugin and marketplace names match")
 check(plugin["version"] == entry["version"], f"{name}: plugin and marketplace versions match")
 for source, manifest in (("plugin", plugin), ("marketplace", entry)):
     check(not model.search(manifest["description"]), f"{source}: model-free execute-skills description")

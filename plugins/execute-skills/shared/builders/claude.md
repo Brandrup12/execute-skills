@@ -4,7 +4,7 @@ Use `<BUILDER_FAMILY>` = `claude`. The key in `<RUN>/builder.txt` selects Tiered
 
 ## Preflight
 
-**Calibration preflight (Tiered only).** Dispatch `Agent` with `subagent_type: "execute-skills:haiku-builder"` once, prompt "Reply with only the exact model ID stated in your system prompt." Use Haiku only if it answers `claude-haiku-5-5` or newer, and record its reported `subagent_tokens` as the run's baseline B (one turn, so it equals the request size). A missing agent type (plugin not reloaded), an older, empty, failed or unrecognized answer, or a correct answer with no usable `subagent_tokens` figure means the simple tier follows the standard row for the whole run (Sonnet builds, escalates to Opus after one failed review) and the user is told to reload the plugin or restart Claude Code on a current version. Never build on an outdated Haiku.
+**Calibration preflight (Tiered only).** Dispatch `Agent` with `subagent_type: "execute-skills-public:haiku-builder"` once, prompt "Reply with only the exact model ID stated in your system prompt." Use Haiku only if it answers `claude-haiku-5-5` or newer, and record its reported `subagent_tokens` as the run's baseline B (one turn, so it equals the request size). A missing agent type (plugin not reloaded), an older, empty, failed or unrecognized answer, or a correct answer with no usable `subagent_tokens` figure means the simple tier follows the standard row for the whole run (Sonnet builds, escalates to Opus after one failed review) and the user is told to reload the plugin or restart Claude Code on a current version. Never build on an outdated Haiku.
 
 **Reviewer preflights.** When `<REVIEW_FAMILY>` is `claude`, run the Fable preflight in `${CLAUDE_PLUGIN_ROOT}/shared/adversarial-review.md` §1 once, before any build, including its model-version gate, `<RUN>/fable-preflight.txt` record and stop rule; Fable reviews every Opus-built task and the whole branch, so this fails fast before any build. When it is `gemini`, run the Gemini probe in `shared/reviewer.md` (Availability) before any plan review or build.
 
@@ -41,7 +41,7 @@ Tiered:
 
 | Tier | Builder | `builders.md` id | Escalation |
 |---|---|---|---|
-| simple | `subagent_type: "execute-skills:haiku-builder"` | Haiku id | Sonnet after ONE failed review |
+| simple | `subagent_type: "execute-skills-public:haiku-builder"` | Haiku id | Sonnet after ONE failed review |
 | standard | `subagent_type: "general-purpose"`, `model: "sonnet"` | Sonnet id | Opus after ONE failed review |
 | hard | `subagent_type: "general-purpose"`, `model: "opus"` | Opus id | Continue Opus |
 
@@ -58,7 +58,7 @@ The ids are listed under **Claude model ids** in `${CLAUDE_PLUGIN_ROOT}/shared/l
 
 One `Agent` per task, with the builder from Routing. Give it the full spec from `<RUN>/task-<N>/brief.md` in one turn. Every builder prompt (build, fix, escalation, final-fix) also carries the absolute `<WORKTREE>` path with "work only inside this directory" and "do not commit"; service-dependent checks run outside the sandbox, by the orchestrator, so builders skip and list them. Per builder:
 
-- **Haiku:** `subagent_type: "execute-skills:haiku-builder"`. The agent drops CLAUDE.md, so write the applicable approved rules and the repo's `AGENTS.md` rules into the prompt as text, not IDs. Only the task spec, the exact files to open, and the decisions-log line when it applies.
+- **Haiku:** `subagent_type: "execute-skills-public:haiku-builder"`. The agent drops CLAUDE.md, so write the applicable approved rules and the repo's `AGENTS.md` rules into the prompt as text, not IDs. Only the task spec, the exact files to open, and the decisions-log line when it applies.
 - **Sonnet:** `Agent`, `model: "sonnet"`; runs at Claude Code's default effort; the prompt (scope, length) is the only lever, since the Agent tool has no effort parameter.
 - **Opus:** `Agent`, `model: "opus"`. Add the subagent-damping line from `${CLAUDE_PLUGIN_ROOT}/OPUS5-PROMPTING.md` ("Delegate to a subagent only for large tasks that are genuinely independent and parallelizable… keep spawn counts low"); no verify/double-check lines.
 
